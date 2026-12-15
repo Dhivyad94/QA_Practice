@@ -1,9 +1,10 @@
 import org.testng.Assert;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 public class LoginTest extends BaseTest {
 
-    @Test
+    @Test(groups = {"smoke", "regression"}, priority = 1)
     public void validLogin() {
         LoginPage page = new LoginPage(driver);
         page.open();
@@ -11,11 +12,20 @@ public class LoginTest extends BaseTest {
         Assert.assertTrue(page.getMessage().contains("You logged into a secure area!"));
     }
 
-    @Test
-    public void invalidLogin() {
+    @DataProvider(name = "invalidLogins")
+    public Object[][] invalidLogins() {
+        return new Object[][] {
+                {"wrong",    "wrong",     "Your username is invalid!"},
+                {"tomsmith", "wrongpass", "Your password is invalid!"},
+                {" "," ","Your username is invalid!"}
+        };
+    }
+
+    @Test(dataProvider = "invalidLogins", groups = {"regression"}, priority = 2)
+    public void invalidLogin(String user, String pass, String expected) {
         LoginPage page = new LoginPage(driver);
         page.open();
-        page.login("wrong", "wrong");
-        Assert.assertTrue(page.getMessage().contains("Your username is invalid!"));
+        page.login(user, pass);
+        Assert.assertTrue(page.getMessage().contains(expected));
     }
 }

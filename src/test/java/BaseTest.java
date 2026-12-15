@@ -5,9 +5,9 @@ import org.testng.annotations.*;
 public class BaseTest {
     protected WebDriver driver;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setUp() { driver = new ChromeDriver(); }
 
-    @AfterMethod
+    @AfterMethod(alwaysRun = true)
     public void tearDown() { driver.quit(); }
 }

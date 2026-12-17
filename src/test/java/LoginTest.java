@@ -6,13 +6,13 @@ public class LoginTest extends BaseTest {
 
     @Test(groups = {"smoke", "regression"}, priority = 1)
     public void validLogin() {
-        LoginPage page = new LoginPage(driver);
+        LoginPage page = new LoginPage(driver());
         page.open();
         page.login("tomsmith", "SuperSecretPassword!");
         Assert.assertTrue(page.getMessage().contains("You logged into a secure area!"));
     }
 
-    @DataProvider(name = "invalidLogins")
+    @DataProvider(name = "invalidLogins", parallel = true)
     public Object[][] invalidLogins() {
         return new Object[][] {
                 {"wrong",    "wrong",     "Your username is invalid!"},
@@ -23,7 +23,8 @@ public class LoginTest extends BaseTest {
 
     @Test(dataProvider = "invalidLogins", groups = {"regression"}, priority = 2)
     public void invalidLogin(String user, String pass, String expected) {
-        LoginPage page = new LoginPage(driver);
+        System.out.println("Thread: " + Thread.currentThread().getId());
+        LoginPage page = new LoginPage(driver());
         page.open();
         page.login(user, pass);
         Assert.assertTrue(page.getMessage().contains(expected));

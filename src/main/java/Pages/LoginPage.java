@@ -1,3 +1,5 @@
+package Pages;
+
 import org.openqa.selenium.*;
 
 public class LoginPage extends BasePage {

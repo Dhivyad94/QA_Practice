@@ -1,7 +1,9 @@
+package test;
+
 import org.testng.Assert;
 import org.testng.annotations.*;
 
-public class FirstTest extends BaseTest{
+public class FirstTest extends BaseTest {
     @Test
     public void openYahooTitle() {
         driver().get("https://www.yahoo.com");

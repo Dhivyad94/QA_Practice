@@ -1,3 +1,6 @@
+package test;
+
+import Pages.LoginPage;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -9,7 +12,8 @@ public class LoginTest extends BaseTest {
         LoginPage page = new LoginPage(driver());
         page.open();
         page.login("tomsmith", "SuperSecretPassword!");
-        Assert.assertTrue(page.getMessage().contains("You logged into a secure area!"));
+       // Assert.assertTrue(page.getMessage().contains("You logged into a secure area!"));
+        Assert.assertTrue(page.getMessage().contains("You logged into a secure!"));
     }
 
     @DataProvider(name = "invalidLogins", parallel = true)

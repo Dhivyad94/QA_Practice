@@ -1,6 +1,7 @@
 package test;
 
 import Pages.LoginPage;
+import base.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;

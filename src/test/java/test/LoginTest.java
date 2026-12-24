@@ -13,8 +13,8 @@ public class LoginTest extends BaseTest {
         LoginPage page = new LoginPage(driver());
         page.open();
         page.login("tomsmith", "SuperSecretPassword!");
-       // Assert.assertTrue(page.getMessage().contains("You logged into a secure area!"));
-        Assert.assertTrue(page.getMessage().contains("You logged into a secure!"));
+        Assert.assertTrue(page.getMessage().contains("You logged into a secure area!"));
+        //Assert.assertTrue(page.getMessage().contains("You logged into a secure!"));
     }
 
     @DataProvider(name = "invalidLogins", parallel = true)

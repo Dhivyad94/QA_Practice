@@ -7,8 +7,8 @@ pipeline {
     }
 
     parameters {
-        booleanParam(name: 'HEADLESS', defaultValue: true,
-                     description: 'Run Chrome without a window')
+        booleanParam(name: 'HEADLESS', defaultValue: true, description: 'Run Chrome without a window')
+        choice(name: 'SUITE', choices: ['smoke.xml', 'testng.xml'], description: 'Which suite to run')
     }
 
     stages {
@@ -19,7 +19,7 @@ pipeline {
             steps { bat 'mvn -B clean test-compile' }
         }
         stage('Test') {
-            steps { bat "mvn -B test -Dheadless=${params.HEADLESS}" }
+            steps { bat "mvn -B test -Dsuite.file=${params.SUITE} -Dheadless=${params.HEADLESS}" }
         }
     }
 
